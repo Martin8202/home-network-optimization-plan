@@ -10,7 +10,7 @@
 使用本專案提供的 PowerShell 腳本 [`scripts/wifi_walk_test.ps1`](../scripts/wifi_walk_test.ps1)：
 - 免安裝任何第三方軟體、同時支援繁體中文與英文 Windows。
 - 每 2 秒自動記錄：`時間 | BSSID | 頻段 | 頻道 | 訊號% | 接收/傳輸速率(Mbps) | 對主路由 Ping 延遲`。
-- 紀錄自動輸出至桌面 `wifi_walk_test.txt`，按 `Ctrl + C` 即可結束。
+- 紀錄自動輸出至專案根目錄 `wifi_walk_test.txt`，按 `Ctrl + C` 即可結束。
 
 執行方式：
 ```powershell

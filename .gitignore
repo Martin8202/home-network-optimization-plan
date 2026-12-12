@@ -12,7 +12,8 @@ id_rsa*
 *.key
 *.pem
 
-# 作業系統暫存檔
+# 作業系統與未去敏原始測試紀錄
+wifi_walk_test.txt
 .DS_Store
 Thumbs.db
 desktop.ini

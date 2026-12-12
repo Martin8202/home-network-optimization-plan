@@ -3,7 +3,7 @@
     Wi-Fi Walk Test Logger (Supports Traditional Chinese & English Windows)
 .DESCRIPTION
     Logs BSSID, Band, Channel, Signal %, Receive/Transmit rates (Mbps),
-    and Gateway Ping latency every 2 seconds to both screen and Desktop file.
+    and Gateway Ping latency every 2 seconds to both screen and project root file.
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\wifi_walk_test.ps1
 #>
@@ -11,8 +11,13 @@
 param(
     [string]$Gateway = "192.168.1.1",
     [int]$IntervalSeconds = 2,
-    [string]$OutputPath = "$env:USERPROFILE\Desktop\wifi_walk_test.txt"
+    [string]$OutputPath = ""
 )
+
+if ([string]::IsNullOrWhiteSpace($OutputPath)) {
+    $projectRoot = Split-Path -Parent $PSScriptRoot
+    $OutputPath = Join-Path $projectRoot "wifi_walk_test.txt"
+}
 
 $header = "Time | BSSID | Band | Ch | Signal | Rx/Tx(Mbps) | PingGW"
 Write-Host "Start Wi-Fi Walk Test (Press Ctrl+C to stop). Log: $OutputPath" -ForegroundColor Cyan
