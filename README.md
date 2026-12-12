@@ -53,8 +53,10 @@
 
 ## 檔案結構
 
-- [`network_optimization_plan.md`](./network_optimization_plan.md)：完整診斷報告、ASCII 網路拓樸圖、鄰居頻道實測表、4 台設備修改前後對照表、備份復原 SOP 與驗證清單。
-- [`.gitignore`](./.gitignore)：阻擋路由器備份檔（`*.bin`、`*.cfg`）與系統暫存檔，確保公開儲存庫安全。
+- [`network_optimization_plan.md`](./network_optimization_plan.md)：完整診斷報告、ASCII 網路拓樸圖、鄰居頻道實測表、4 台設備修改前後對照表、現場實作修正與總驗收數據。
+- [`docs/walk_test_guide.md`](./docs/walk_test_guide.md)：全屋 Wi-Fi 漫遊與訊號走動測試指南（Walk Test SOP 與合格標準）。
+- [`scripts/wifi_walk_test.ps1`](./scripts/wifi_walk_test.ps1)：支援中／英文 Windows 的 PowerShell 自動化走動測試腳本（每 2 秒紀錄 BSSID、頻道、訊號、速率與 Ping 掉包）。
+- [`.gitignore`](./.gitignore)：阻擋路由器備份檔（`*.bin`、`*.cfg`、`備份_*/`）、SSH 金鑰（`id_rsa*`、`*.pub`）與系統暫存檔，確保公開儲存庫安全。
 
 ---
 
