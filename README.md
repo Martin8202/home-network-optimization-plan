@@ -43,9 +43,9 @@
    - 實機透過 SSH 驗證發現台灣早期版 RT-AC68U 法規僅支援 5 GHz `Ch 149–161`，即時改將主路由 AX72 移至乾淨的 **`Ch 36 (80 MHz)`**，並將 RE505X 由 `40 MHz / 自動` 升級為 **`80 MHz / Ch 149`**，消除撞車且讓 2F 隔壁 5G 速率翻倍。
 2. **SSH 公鑰免密碼安全維運（零密碼外洩）**
    - 以本機產生專用 RSA 公鑰（相容舊版 Dropbear），免傳明文密碼即完成兩台 ASUS 的 `nvram` 頻道、漫遊助手（`-70 dBm`）調校與 `robocfg` 主幹 1 Gbps 速率驗證，驗收後立即關閉 SSH 並確認 Port 22 已封閉。
-3. **實測驗收數據**
-   - 區網 4 台主力設備延遲 **`0～1 ms`**（0% 掉包）、主幹與 Switch 實測全跑滿 **`1000 Mbps 全雙工`**。
-   - 導入 `1.1.1.1`（保留原 ISP DNS 備援）後，實測 DNS 解析降至 **`9～11 ms`**；本機頻譜掃描 7 組 `Family` BSSID 全數錯開。
+3. **全屋走動 A/B 實測與功率調校（V1 vs V2）**
+   - 撰寫跨語系 PowerShell 腳本實測全屋走動漫遊，透過對比 **V1（100% 功率 / `-70 dBm`）** 與 **V2（中・75% 功率 / `-67 dBm`）**，證實 V2 在不掉速（AX72/RE505X `1201 Mbps`、AC68U/AC56U `866.7 Mbps`）且 **0 次掉包** 下，讓跨房切換點從 `51%` 提前至 `79%`、切換延遲由 `288 ms` 降至 `4 ms`。
+   - 區網 4 台主力設備延遲 **`0～1 ms`**、主幹與 Switch 實測全跑滿 **`1000 Mbps 全雙工`**、DNS 解析降至 **`9～11 ms`**。
 4. **防禦性維運與隱私防護**
    - 4 台備份檔先逐一驗檔確認完整（數 KB～數十 KB）後才動工，並以 `.gitignore` 攔截 `*.bin`、`*.CFG`，確保公開儲存庫零敏感外洩。
 
@@ -54,7 +54,8 @@
 ## 檔案結構
 
 - [`network_optimization_plan.md`](./network_optimization_plan.md)：完整診斷報告、ASCII 網路拓樸圖、鄰居頻道實測表、4 台設備修改前後對照表、現場實作修正與總驗收數據。
-- [`docs/walk_test_guide.md`](./docs/walk_test_guide.md)：全屋 Wi-Fi 漫遊與訊號走動測試指南（Walk Test SOP 與合格標準）。
+- [`docs/walk_test_guide.md`](./docs/walk_test_guide.md)：全屋 Wi-Fi 漫遊與訊號走動測試指南，以及 **V1 vs V2 A/B 實測對比分析報告**。
+- [`docs/walk_test_logs/`](./docs/walk_test_logs/)：去敏化之 V1／V2 全屋走動實測原始數據（MAC 已替換為節點代號）。
 - [`scripts/wifi_walk_test.ps1`](./scripts/wifi_walk_test.ps1)：支援中／英文 Windows 的 PowerShell 自動化走動測試腳本（每 2 秒紀錄 BSSID、頻道、訊號、速率與 Ping 掉包）。
 - [`.gitignore`](./.gitignore)：阻擋路由器備份檔（`*.bin`、`*.cfg`、`備份_*/`）、SSH 金鑰（`id_rsa*`、`*.pub`）與系統暫存檔，確保公開儲存庫安全。
 

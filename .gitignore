@@ -13,7 +13,7 @@ id_rsa*
 *.pem
 
 # 作業系統與未去敏原始測試紀錄
-wifi_walk_test.txt
+wifi_walk_test*.txt
 .DS_Store
 Thumbs.db
 desktop.ini
